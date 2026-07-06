@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Markdown Viewer</title>
+  <meta name="description" content="Browser-based Markdown editor, viewer, and reader with .md file opening, live preview, GFM, sync scroll, math, diagrams, and export support.">
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+  
+  <!-- Highlight.js for Syntax Highlighting -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css">
+  
+  <!-- KaTeX for Math -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+
+  <link rel="stylesheet" href="style.css">
+  
+  <!-- Libraries -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.1/marked.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.0.9/purify.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/marked-highlight/lib/index.umd.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/marked-katex-extension/lib/index.umd.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/mermaid/10.9.0/mermaid.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="logo">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"></path>
+        <polyline points="14 2 14 8 20 8"></polyline>
+      </svg>
+      <h1>Markdown Viewer</h1>
+    </div>
+    <div class="navbar-actions">
+      <span class="status" id="status"></span>
+      <label class="btn btn-outline" for="fileInput">Buka File</label>
+      <input type="file" id="fileInput" accept=".md,.markdown,.txt">
+      <button class="btn btn-primary" id="exportBtn">Export PDF</button>
+    </div>
+  </header>
+
+  <main>
+    <div class="pane editor-pane">
+      <div class="toolbar">
+        <button class="tool-btn" data-action="bold" title="Bold"><b>B</b></button>
+        <button class="tool-btn" data-action="italic" title="Italic"><i>I</i></button>
+        <button class="tool-btn" data-action="strikethrough" title="Strikethrough"><s>S</s></button>
+        <div class="divider"></div>
+        <button class="tool-btn" data-action="h1" title="Heading 1">H1</button>
+        <button class="tool-btn" data-action="h2" title="Heading 2">H2</button>
+        <button class="tool-btn" data-action="h3" title="Heading 3">H3</button>
+        <div class="divider"></div>
+        <button class="tool-btn" data-action="link" title="Link">🔗</button>
+        <button class="tool-btn" data-action="image" title="Image">🖼️</button>
+        <button class="tool-btn" data-action="code" title="Code Block">{" "}</button>
+        <div class="divider"></div>
+        <button class="tool-btn" data-action="ul" title="Unordered List">• List</button>
+        <button class="tool-btn" data-action="ol" title="Ordered List">1. List</button>
+        <button class="tool-btn" data-action="quote" title="Blockquote">”</button>
+      </div>
+      <textarea id="editor" spellcheck="false" placeholder="Ketik markdown di sini..."></textarea>
+    </div>
+    
+    <div class="pane preview-pane">
+      <div class="preview-header">
+        <span class="preview-title">Live Preview</span>
+      </div>
+      <div id="previewWrap">
+        <div id="preview" class="markdown-body"></div>
+      </div>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
